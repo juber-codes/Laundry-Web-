@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laundry Web App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="container">
+
+            <div class="navbar">
+
+                <div class="logo">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf1CZijzwD0dSSioqi3xYXwXXOB6_0-OqnEygjv3-jW9KYCmrRVcXe9TMzyNGa2RrkhlE&usqp=CAU"
+                        alt="Laundry Logo">
+                </div>
+
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#service">Service</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+                <div class="username">
+                    <button class="btn">
+                        Username
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <main>
+
+        <section class="section-hero" id="home">
+
+            <div class="hero-left">
+
+                <h1>
+                    Revitalize Your
+                    <br>
+                    Clothes with Expert
+                    <br>
+                    <span>Laundry Services!</span>
+                </h1>
+
+                <p>
+                    From premium dry cleaning to swift wash and fold,
+                    we deliver care and convenience. Schedule a pickup
+                    and rediscover the freshness of your clothes today!
+                </p>
+
+                <a href="#service">
+                    <button class="btn">
+                        Book a Service Today!
+                    </button>
+                </a>
+
+
+                <!-- Achievements -->
+
+                <div class="achievements">
+
+                    <div class="ach-title">
+                        <h2>Our Achievements</h2>
+                    </div>
+
+                    <div class="ach-cards">
+
+                        <div class="ach-box">
+                            <h4>15+</h4>
+                            <p>Happy Clients</p>
+                        </div>
+
+                        <div class="ach-box">
+                            <h4>240+</h4>
+                            <p>Clothes Cleaned</p>
+                        </div>
+
+                        <div class="ach-box">
+                            <h4>2 Yrs</h4>
+                            <p>Experience</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-right">
+
+                <img
+                    src="https://media.istockphoto.com/id/1293206204/vector/female-maid-help-man-to-put-clothes-into-washing-machine.jpg?s=612x612&w=0&k=20&c=EunQvE_F0sUQCwOl2-_AgPTVTpR0ox7jpvzfx3QTFKQ="
+                    alt="Laundry Service">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= BOOKING SECTION ================= -->
+
+    <section class="container section-booking-service" id="service">
+
+        <!-- SERVICES -->
+
+        <div class="services">
+
+            <h2>Our Services</h2>
+
+
+            <div class="service-item">
+
+                <span>
+                    Dry Cleaning - ₹200
+                </span>
+
+                <button onclick="toggleCart(this, 'Dry Cleaning', 200)">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <span>
+                    Wash & Fold - ₹150
+                </span>
+
+                <button onclick="toggleCart(this, 'Wash & Fold', 150)">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <span>
+                    Ironing - ₹30
+                </span>
+
+                <button onclick="toggleCart(this, 'Ironing', 30)">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <span>
+                    Stain Removal - ₹500
+                </span>
+
+                <button onclick="toggleCart(this, 'Stain Removal', 500)">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <span>
+                    Leather & Suede Cleaning - ₹999
+                </span>
+
+                <button onclick="toggleCart(this, 'Leather & Suede Cleaning', 999)">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <span>
+                    Wedding Dress Cleaning - ₹2800
+                </span>
+
+                <button onclick="toggleCart(this, 'Wedding Dress Cleaning', 2800)">
+                    Add Item
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CART -->
+
+        <div class="cart">
+
+            <h3>Added Items</h3>
+
+            <table id="cartTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+                        <th>Service Name</th>
+                        <th>Price (₹)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td colspan="3">
+                            No Items Added
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+            <div class="total">
+
+                Total Amount:
+                ₹ <span id="totalAmount">0</span>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <h3>Book Now</h3>
+
+            <form
+                id="bookingForm"
+                class="booking-form"
+                onsubmit="return bookNow(event)">
+
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Full Name"
+                    required>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email ID"
+                    required>
+
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Phone Number"
+                    required>
+
+
+                <button type="submit" id="bookingButton">
+
+                    Book Service
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="services1" id="about">
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-shirt"></i>
+
+            <h4>Premium Services</h4>
+
+            <p>
+                Elevate your wardrobe with our meticulous dry
+                cleaning, ensuring garments look and feel as good
+                as new.
+            </p>
+
+        </div>
+
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <h4>Quick Support</h4>
+
+            <p>
+                We're committed to providing prompt solutions to
+                ensure your experience is smooth and worry-free.
+            </p>
+
+        </div>
+
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-truck"></i>
+
+            <h4>Hassle Free Delivery</h4>
+
+            <p>
+                Enjoy seamless service with our convenient pickup
+                and delivery options.
+            </p>
+
+        </div>
+
+
+        <div class="service-box">
+
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+
+            <h4>Affordable Prices</h4>
+
+            <p>
+                Experience exceptional care without breaking the
+                bank.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= NEWSLETTER ================= -->
+
+    <section class="newsletter">
+
+        <h2>
+            Subscribe to our
+            <br>
+            newsletter.
+        </h2>
+
+
+        <div class="newsletter-form">
+
+            <input
+                type="text"
+                placeholder="Full name">
+
+            <input
+                type="email"
+                placeholder="Email">
+
+            <button>
+                Subscribe
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+
+                <h3>Laundry</h3>
+
+                <p>About us</p>
+
+                <span>
+                    Professional laundry services with
+                    quality, convenience and affordable pricing.
+                </span>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>Important Links</h3>
+
+                <ul>
+
+                    <li>About us</li>
+
+                    <li>Contact us</li>
+
+                    <li>Privacy Policy</li>
+
+                    <li>Terms of use</li>
+
+                    <li>Refund Policy</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>Contact</h3>
+
+                <p>mail@site.com</p>
+
+                <p>+91 91234 56780</p>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>Follow Us</h3>
+
+                <div class="social-icons">
+
+                    <i class="fab fa-instagram"></i>
+
+                    <i class="fab fa-facebook"></i>
+
+                    <i class="fab fa-twitter"></i>
+
+                    <i class="fab fa-youtube"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

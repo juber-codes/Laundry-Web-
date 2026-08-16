@@ -1,0 +1,25 @@
+{
+  "name": "laundry-web-app-ass4",
+  "version": "1.0.0",
+  "description": "Laundry Service Booking Web Application",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
+  },
+  "keywords": [
+    "laundry",
+    "booking",
+    "express",
+    "nodemailer",
+    "gmail"
+  ],
+  "author": "Juber Atar",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.11"
+  }
+}

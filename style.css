@@ -1,0 +1,712 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f9fb;
+    color: #333;
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+    padding: 15px 0;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    background-color: white;
+
+    z-index: 1000;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+.navbar {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.logo img {
+    width: 60px;
+    height: 60px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+}
+
+
+.nav-links {
+    display: flex;
+
+    list-style: none;
+
+    gap: 25px;
+}
+
+
+.nav-links a {
+    text-decoration: none;
+
+    color: #333;
+
+    padding: 8px 15px;
+
+    border-radius: 5px;
+
+    transition: 0.3s;
+}
+
+
+.nav-links a:hover {
+    background-color: #e3f2fd;
+
+    color: #2196f3;
+}
+
+
+/* ================= BUTTON ================= */
+
+.btn {
+    padding: 12px 24px;
+
+    background-color: #2196f3;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.btn:hover {
+    background-color: #1976d2;
+}
+
+
+.username {
+    background-color: #e3f2fd;
+
+    padding: 6px 10px;
+
+    border-radius: 8px;
+}
+
+
+/* ================= HERO ================= */
+
+.section-hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    padding: 130px 60px 60px;
+
+    background: linear-gradient(
+        to right,
+        #ffffff,
+        #f0f8ff
+    );
+}
+
+
+.hero-left {
+    flex: 1;
+
+    max-width: 600px;
+}
+
+
+.hero-left h1 {
+    font-size: 45px;
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+
+.hero-left h1 span {
+    color: #2196f3;
+}
+
+
+.hero-left p {
+    font-size: 16px;
+
+    color: #555;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================= ACHIEVEMENTS ================= */
+
+.achievements {
+    margin-top: 40px;
+
+    background-color: #e3f2fd;
+
+    padding: 20px;
+
+    border-radius: 12px;
+}
+
+
+.ach-title h2 {
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    color: #0d47a1;
+}
+
+
+.ach-cards {
+    display: flex;
+
+    justify-content: space-around;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    text-align: center;
+}
+
+
+.ach-box {
+    background-color: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    width: 150px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.ach-box h4 {
+    font-size: 28px;
+
+    color: #2196f3;
+
+    margin-bottom: 5px;
+}
+
+
+.ach-box p {
+    font-size: 14px;
+
+    color: #444;
+}
+
+
+/* ================= HERO IMAGE ================= */
+
+.hero-right {
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.hero-right img {
+    width: 100%;
+
+    max-width: 550px;
+
+    border-radius: 15px;
+}
+
+
+/* ================= BOOKING ================= */
+
+.section-booking-service {
+    display: flex;
+
+    gap: 25px;
+
+    padding-top: 60px;
+
+    padding-bottom: 60px;
+
+    flex-wrap: wrap;
+}
+
+
+.services,
+.cart {
+    flex: 1;
+
+    min-width: 350px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.services h2,
+.cart h3 {
+    margin-bottom: 20px;
+}
+
+
+/* ================= SERVICE ITEM ================= */
+
+.service-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 5px;
+
+    border-bottom: 1px solid #eee;
+
+    gap: 10px;
+}
+
+
+.service-item span {
+    font-size: 15px;
+}
+
+
+.service-item button {
+    background-color: #3498db;
+
+    color: white;
+
+    border: none;
+
+    padding: 8px 14px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    white-space: nowrap;
+}
+
+
+.service-item button:hover {
+    background-color: #2980b9;
+}
+
+
+.service-item button.remove-btn {
+    background-color: #e74c3c;
+}
+
+
+.service-item button.remove-btn:hover {
+    background-color: #c0392b;
+}
+
+
+/* ================= CART TABLE ================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-bottom: 20px;
+}
+
+
+table th,
+table td {
+    border: 1px solid #ddd;
+
+    padding: 10px;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+
+table th {
+    background-color: #f1f8ff;
+}
+
+
+.total {
+    text-align: right;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================= FORM ================= */
+
+.booking-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.booking-form input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.booking-form input:focus {
+    border-color: #2196f3;
+}
+
+
+.booking-form button {
+    width: 100%;
+
+    padding: 12px;
+
+    background-color: #27ae60;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    margin-top: 5px;
+}
+
+
+.booking-form button:hover {
+    background-color: #1e8449;
+}
+
+
+.booking-form button:disabled {
+    background-color: #95a5a6;
+
+    cursor: not-allowed;
+}
+
+
+/* ================= FEATURES ================= */
+
+.services1 {
+    display: flex;
+
+    justify-content: space-around;
+
+    gap: 30px;
+
+    padding: 60px;
+
+    background-color: white;
+
+    text-align: center;
+
+    flex-wrap: wrap;
+}
+
+
+.service-box {
+    width: 22%;
+
+    min-width: 200px;
+}
+
+
+.service-box i {
+    font-size: 35px;
+
+    color: #2fa4ff;
+
+    margin-bottom: 15px;
+}
+
+
+.service-box h4 {
+    margin-bottom: 10px;
+
+    font-size: 17px;
+}
+
+
+.service-box p {
+    font-size: 14px;
+
+    color: #777;
+
+    line-height: 1.6;
+}
+
+
+/* ================= NEWSLETTER ================= */
+
+.newsletter {
+    background-color: #2fa4ff;
+
+    padding: 50px 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+}
+
+
+.newsletter h2 {
+    color: white;
+
+    font-size: 32px;
+
+    line-height: 1.3;
+}
+
+
+.newsletter-form {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+.newsletter-form input {
+    padding: 14px;
+
+    width: 220px;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.newsletter-form button {
+    padding: 14px 30px;
+
+    border: none;
+
+    background-color: white;
+
+    color: #2fa4ff;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background-color: #e1dddd;
+
+    padding: 50px 60px;
+}
+
+
+.footer-container {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+}
+
+
+.footer-box {
+    width: 22%;
+
+    min-width: 180px;
+}
+
+
+.footer-box h3 {
+    margin-bottom: 15px;
+
+    font-size: 18px;
+}
+
+
+.footer-box p,
+.footer-box span,
+.footer-box li {
+    font-size: 14px;
+
+    color: #777;
+
+    margin-bottom: 8px;
+
+    list-style: none;
+
+    line-height: 1.5;
+}
+
+
+.social-icons i {
+    font-size: 20px;
+
+    margin-right: 12px;
+
+    cursor: pointer;
+
+    color: #333;
+
+    transition: 0.3s;
+}
+
+
+.social-icons i:hover {
+    color: #2196f3;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .section-hero {
+        padding: 120px 25px 50px;
+
+        text-align: center;
+    }
+
+    .hero-left h1 {
+        font-size: 35px;
+    }
+
+    .hero-left p {
+        max-width: 100%;
+    }
+
+    .ach-cards {
+        justify-content: center;
+    }
+
+    .section-booking-service {
+        padding: 40px 20px;
+    }
+
+    .services,
+    .cart {
+        min-width: 100%;
+    }
+
+    .services1 {
+        padding: 40px 20px;
+    }
+
+    .service-box {
+        width: 100%;
+    }
+
+    .newsletter {
+        padding: 40px 20px;
+
+        text-align: center;
+
+        justify-content: center;
+    }
+
+    .newsletter-form {
+        justify-content: center;
+    }
+
+    footer {
+        padding: 40px 20px;
+    }
+
+    .footer-box {
+        width: 100%;
+    }
+}
