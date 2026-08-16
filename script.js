@@ -1,7 +1,6 @@
 let cart = [];
 let total = 0;
 
-<<<<<<< HEAD
 
 // =====================================
 // ADD / REMOVE SERVICE
@@ -14,8 +13,7 @@ function toggleCart(button, service, price) {
     );
 
 
-    // ADD
-
+    // ADD SERVICE
     if (index === -1) {
 
         cart.push({
@@ -27,13 +25,14 @@ function toggleCart(button, service, price) {
 
         button.innerText = "Remove";
 
-        button.classList.add("remove-btn");
+        button.classList.add(
+            "remove-btn"
+        );
 
     }
 
 
-    // REMOVE
-
+    // REMOVE SERVICE
     else {
 
         cart.splice(index, 1);
@@ -42,13 +41,14 @@ function toggleCart(button, service, price) {
 
         button.innerText = "Add Item";
 
-        button.classList.remove("remove-btn");
+        button.classList.remove(
+            "remove-btn"
+        );
 
     }
 
 
     renderCart();
-
 }
 
 
@@ -59,12 +59,20 @@ function toggleCart(button, service, price) {
 function renderCart() {
 
     const tbody =
-        document.querySelector("#cartTable tbody");
+        document.querySelector(
+            "#cartTable tbody"
+        );
+
+
+    if (!tbody) {
+        return;
+    }
 
 
     tbody.innerHTML = "";
 
 
+    // NO ITEMS
     if (cart.length === 0) {
 
         tbody.innerHTML = `
@@ -77,36 +85,49 @@ function renderCart() {
 
     }
 
+
+    // ITEMS EXIST
     else {
 
-        cart.forEach((item, index) => {
+        cart.forEach(
+            (item, index) => {
 
-            tbody.innerHTML += `
-                <tr>
+                tbody.innerHTML += `
+                    <tr>
 
-                    <td>
-                        ${index + 1}
-                    </td>
+                        <td>
+                            ${index + 1}
+                        </td>
 
-                    <td>
-                        ${item.service}
-                    </td>
+                        <td>
+                            ${item.service}
+                        </td>
 
-                    <td>
-                        ₹${item.price}
-                    </td>
+                        <td>
+                            ₹${item.price}
+                        </td>
 
-                </tr>
-            `;
+                    </tr>
+                `;
 
-        });
+            }
+        );
 
     }
 
 
-    document.getElementById(
-        "totalAmount"
-    ).innerText = total;
+    const totalElement =
+        document.getElementById(
+            "totalAmount"
+        );
+
+
+    if (totalElement) {
+
+        totalElement.innerText =
+            total;
+
+    }
 
 }
 
@@ -126,10 +147,13 @@ function resetCart() {
 
 
     document
-        .querySelectorAll(".service-item button")
+        .querySelectorAll(
+            ".service-item button"
+        )
         .forEach(button => {
 
-            button.innerText = "Add Item";
+            button.innerText =
+                "Add Item";
 
             button.classList.remove(
                 "remove-btn"
@@ -146,12 +170,16 @@ function resetCart() {
 
 async function bookNow(event) {
 
-    event.preventDefault();
+    if (event) {
+
+        event.preventDefault();
+
+    }
 
 
-    // =============================
+    // ==============================
     // CHECK CART
-    // =============================
+    // ==============================
 
     if (cart.length === 0) {
 
@@ -164,9 +192,9 @@ async function bookNow(event) {
     }
 
 
-    // =============================
+    // ==============================
     // GET FORM DATA
-    // =============================
+    // ==============================
 
     const name =
         document
@@ -189,11 +217,15 @@ async function bookNow(event) {
             .trim();
 
 
-    // =============================
+    // ==============================
     // VALIDATION
-    // =============================
+    // ==============================
 
-    if (!name || !email || !phone) {
+    if (
+        !name ||
+        !email ||
+        !phone
+    ) {
 
         alert(
             "Please fill in all booking details!"
@@ -212,55 +244,65 @@ async function bookNow(event) {
 
     try {
 
-        bookingButton.disabled = true;
+        if (bookingButton) {
 
-        bookingButton.innerText =
-            "Sending Email...";
+            bookingButton.disabled =
+                true;
+
+            bookingButton.innerText =
+                "Sending Email...";
+
+        }
 
 
-        // =============================
-        // SEND TO VERCEL API
-        // =============================
+        // ==============================
+        // SEND REQUEST TO API
+        // ==============================
 
-        const response = await fetch(
-            "/api/send-booking",
-            {
+        const response =
+            await fetch(
+                "/api/send-booking",
+                {
 
-                method: "POST",
+                    method: "POST",
 
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
+                    headers: {
 
-                body: JSON.stringify({
+                        "Content-Type":
+                            "application/json"
 
-                    name: name,
+                    },
 
-                    email: email,
+                    body:
+                        JSON.stringify({
 
-                    phone: phone,
+                            name: name,
 
-                    services:
-                        cart.map(
-                            item => item.service
-                        ),
+                            email: email,
 
-                    total: total
+                            phone: phone,
 
-                })
+                            services:
+                                cart.map(
+                                    item =>
+                                        item.service
+                                ),
 
-            }
-        );
+                            total: total
+
+                        })
+
+                }
+            );
 
 
         const result =
             await response.json();
 
 
-        // =============================
+        // ==============================
         // SUCCESS
-        // =============================
+        // ==============================
 
         if (
             response.ok &&
@@ -274,26 +316,29 @@ async function bookNow(event) {
             );
 
 
-            // CLEAR CART
-
+            // RESET CART
             resetCart();
 
 
-            // CLEAR FORM
-
-            document
-                .getElementById(
+            // RESET FORM
+            const form =
+                document.getElementById(
                     "bookingForm"
-                )
-                .reset();
+                );
 
+
+            if (form) {
+
+                form.reset();
+
+            }
 
         }
 
 
-        // =============================
+        // ==============================
         // ERROR
-        // =============================
+        // ==============================
 
         else {
 
@@ -324,110 +369,32 @@ async function bookNow(event) {
 
     finally {
 
-        bookingButton.disabled =
-            false;
+        if (bookingButton) {
 
-        bookingButton.innerText =
-            "Book Service";
+            bookingButton.disabled =
+                false;
+
+            bookingButton.innerText =
+                "Book Service";
+
+        }
 
     }
 
 
     return false;
-
-}
-=======
-function toggleCart(button, service, price) {
-  const index = cart.findIndex(item => item.service === service);
-
-  if (index === -1) {
-    cart.push({ service, price });
-    total += price;
-    button.innerText = "Remove";
-    button.classList.add("remove-btn");
-  } else {
-    cart.splice(index, 1);
-    total -= price;
-    button.innerText = "Add Item";
-    button.classList.remove("remove-btn");
-  }
-
-  renderCart();
 }
 
-function renderCart() {
-  let tbody = document.querySelector("#cartTable tbody");
-  tbody.innerHTML = "";
 
-  if (cart.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3">No Items Added</td></tr>';
-  } else {
-    cart.forEach((item, index) => {
-      tbody.innerHTML += `
-        <tr>
-          <td>${index + 1}</td>
-          <td>${item.service}</td>
-          <td>₹${item.price}</td>
-        </tr>
-      `;
-    });
-  }
+// =====================================
+// INITIAL CART
+// =====================================
 
-  document.getElementById("totalAmount").innerText = total;
-}
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
-async function bookNow() {
-  if (cart.length === 0) {
-    alert("Please add at least one service before booking!");
-    return false;
-  }
+        renderCart();
 
-  const name = document.getElementById("fullname").value;
-  const email = document.getElementById("email").value;
-  const phone = document.getElementById("phone").value;
-
-  if (!name || !email || !phone) {
-    alert("Please fill in all booking details!");
-    return false;
-  }
-
-  try {
-    const response = await fetch("/send-booking", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        phone,
-        services: cart.map(item => item.service),
-        total
-      })
-    });
-
-    const result = await response.json();
-
-    if (result.success) {
-      alert("Booking Confirmed! Email Sent Successfully.");
-
-      cart = [];
-      total = 0;
-      renderCart();
-
-      document.querySelectorAll(".service-item button").forEach(btn => {
-        btn.innerText = "Add Item";
-        btn.classList.remove("remove-btn");
-      });
-
-      document.querySelector(".booking-form").reset();
-    } else {
-      alert("Error sending email.");
     }
-  } catch (err) {
-    alert("Server not running.");
-  }
-
-  return false;
-}
->>>>>>> adbb1dc47c044d0b4e105e7c972873c0ffecdbdd
+);

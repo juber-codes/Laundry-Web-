@@ -1,9 +1,14 @@
-require("dotenv").config();
 const express = require("express");
 const nodemailer = require("nodemailer");
 const cors = require("cors");
+require("dotenv").config();
 
 const app = express();
+
+
+// =====================================
+// MIDDLEWARE
+// =====================================
 
 app.use(cors());
 app.use(express.json());
@@ -14,19 +19,17 @@ app.use(express.json());
 // =====================================
 
 const transporter = nodemailer.createTransport({
-
     service: "gmail",
 
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
     }
-
 });
 
 
 // =====================================
-// VERIFY EMAIL CONFIGURATION
+// VERIFY GMAIL
 // =====================================
 
 transporter.verify((error) => {
@@ -62,15 +65,15 @@ app.post("/api/send-booking", async (req, res) => {
         } = req.body;
 
 
-        // =============================
+        // ==============================
         // VALIDATION
-        // =============================
+        // ==============================
 
         if (
             !name ||
             !email ||
             !phone ||
-            !services ||
+            !Array.isArray(services) ||
             services.length === 0
         ) {
 
@@ -86,9 +89,9 @@ app.post("/api/send-booking", async (req, res) => {
         }
 
 
-        // =============================
+        // ==============================
         // SERVICE LIST
-        // =============================
+        // ==============================
 
         const serviceList = services
             .map(
@@ -98,9 +101,9 @@ app.post("/api/send-booking", async (req, res) => {
             .join("\n");
 
 
-        // =============================
-        // EMAIL
-        // =============================
+        // ==============================
+        // SEND EMAIL
+        // ==============================
 
         await transporter.sendMail({
 
@@ -112,6 +115,10 @@ app.post("/api/send-booking", async (req, res) => {
             subject:
                 "Laundry Service - Booking Confirmation",
 
+
+            // ==========================
+            // TEXT EMAIL
+            // ==========================
 
             text: `
 Hello ${name},
@@ -145,6 +152,10 @@ Laundry Service Team
             `,
 
 
+            // ==========================
+            // HTML EMAIL
+            // ==========================
+
             html: `
 
 <div style="
@@ -170,7 +181,9 @@ Laundry Service Team
         margin-bottom: 25px;
     ">
 
-        <h2 style="color:#27ae60;">
+        <h2 style="
+            color: #27ae60;
+        ">
             ✓ Booking Confirmed
         </h2>
 
@@ -232,7 +245,7 @@ Laundry Service Team
 
 
     <h2 style="
-        color:#27ae60;
+        color: #27ae60;
     ">
         Total Amount: ₹${total}
     </h2>
@@ -265,9 +278,9 @@ Laundry Service Team
         );
 
 
-        // =============================
+        // ==============================
         // SUCCESS
-        // =============================
+        // ==============================
 
         return res.status(200).json({
 
@@ -303,5 +316,9 @@ Laundry Service Team
 
 });
 
+
+// =====================================
+// VERCEL
+// =====================================
 
 module.exports = app;
