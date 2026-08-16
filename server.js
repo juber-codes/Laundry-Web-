@@ -1,127 +1,155 @@
 const express = require("express");
-const nodemailer = require("nodemailer");
-const cors = require("cors");
 const path = require("path");
+const cors = require("cors");
+const nodemailer = require("nodemailer");
 require("dotenv").config();
 
 const app = express();
 
 const PORT = 3000;
 
-// ===============================
+
+// =====================================
 // MIDDLEWARE
-// ===============================
+// =====================================
 
 app.use(cors());
+
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-// ===============================
-// STATIC FRONTEND
-// ===============================
+app.use(express.urlencoded({
+    extended: true
+}));
 
-app.use(express.static(__dirname));
 
-// ===============================
+// =====================================
+// STATIC FILES
+// =====================================
+
+app.use(
+    express.static(__dirname)
+);
+
+
+// =====================================
 // GMAIL TRANSPORTER
-// ===============================
+// =====================================
 
 const transporter = nodemailer.createTransport({
+
     service: "gmail",
 
     auth: {
+
         user: process.env.EMAIL_USER,
+
         pass: process.env.EMAIL_PASS
+
     }
+
 });
 
-// ===============================
+
+// =====================================
 // VERIFY GMAIL
-// ===============================
+// =====================================
 
 transporter.verify((error) => {
 
     if (error) {
-        console.log("❌ Gmail configuration error:");
-        console.log(error.message);
-    } 
-    
+
+        console.log(
+            "❌ Gmail configuration error:"
+        );
+
+        console.log(
+            error.message
+        );
+
+    }
+
     else {
-        console.log("✅ Gmail server is ready");
+
+        console.log(
+            "✅ Gmail server is ready"
+        );
+
     }
 
 });
 
-// ===============================
+
+// =====================================
 // BOOKING API
-// ===============================
+// =====================================
 
-app.post("/api/send-booking", async (req, res) => {
+app.post(
+    "/api/send-booking",
+    async (req, res) => {
 
-    try {
+        try {
 
-        const {
-            name,
-            email,
-            phone,
-            services,
-            total
-        } = req.body;
+            const {
+                name,
+                email,
+                phone,
+                services,
+                total
+            } = req.body;
 
-        // ===============================
-        // VALIDATION
-        // ===============================
 
-        if (
-            !name ||
-            !email ||
-            !phone ||
-            !Array.isArray(services) ||
-            services.length === 0
-        ) {
+            // VALIDATION
 
-            return res.status(400).json({
-                success: false,
-                message: "Please provide all booking details."
-            });
+            if (
+                !name ||
+                !email ||
+                !phone ||
+                !Array.isArray(services) ||
+                services.length === 0
+            ) {
 
-        }
+                return res.status(400).json({
 
-        // ===============================
-        // SERVICE LIST
-        // ===============================
+                    success: false,
 
-        const serviceList = services
-            .map((service, index) => {
-                return `${index + 1}. ${service}`;
-            })
-            .join("\n");
+                    message:
+                        "Please provide all booking details."
 
-        // ===============================
-        // SEND EMAIL
-        // ===============================
+                });
 
-        await transporter.sendMail({
+            }
 
-            from: `"Laundry Service" <${process.env.EMAIL_USER}>`,
 
-            to: email,
+            // SERVICE LIST
 
-            subject: "Laundry Service - Booking Confirmation",
+            const serviceList =
+                services
+                    .map(
+                        (service, index) =>
+                            `${index + 1}. ${service}`
+                    )
+                    .join("\n");
 
-            text: `
+
+            // SEND EMAIL
+
+            await transporter.sendMail({
+
+                from:
+                    `"Laundry Service" <${process.env.EMAIL_USER}>`,
+
+                to: email,
+
+                subject:
+                    "Laundry Service - Booking Confirmation",
+
+                text: `
 Hello ${name},
 
 Your laundry service booking has been successfully confirmed.
 
-================================
-        BOOKING DETAILS
-================================
-
 Name: ${name}
-
 Email: ${email}
-
 Phone: ${phone}
 
 Services:
@@ -130,17 +158,14 @@ ${serviceList}
 
 Total Amount: ₹${total}
 
-================================
-
 Thank you for choosing our Laundry Service.
-
-Your order will be processed shortly.
 
 Regards,
 Laundry Service Team
-            `,
+                `,
 
-            html: `
+                html: `
+
 <div style="
     font-family: Arial, sans-serif;
     max-width: 600px;
@@ -148,7 +173,6 @@ Laundry Service Team
     padding: 30px;
     border: 1px solid #ddd;
     border-radius: 12px;
-    background: #ffffff;
 ">
 
     <h2 style="
@@ -195,7 +219,10 @@ Laundry Service Team
     <ul>
 
         ${services
-            .map(service => `<li>${service}</li>`)
+            .map(
+                service =>
+                    `<li>${service}</li>`
+            )
             .join("")}
 
     </ul>
@@ -216,61 +243,80 @@ Laundry Service Team
     </p>
 
 </div>
-            `
 
-        });
+                `
 
-        console.log(`✅ Booking email sent to ${email}`);
+            });
 
-        return res.status(200).json({
 
-            success: true,
+            console.log(
+                `✅ Booking email sent to ${email}`
+            );
 
-            message:
-                "Booking confirmed and email sent successfully."
 
-        });
+            return res.status(200).json({
+
+                success: true,
+
+                message:
+                    "Booking confirmed and email sent successfully."
+
+            });
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "❌ Email sending error:"
+            );
+
+            console.error(error);
+
+
+            return res.status(500).json({
+
+                success: false,
+
+                message:
+                    "Email could not be sent."
+
+            });
+
+        }
 
     }
+);
 
-    catch (error) {
 
-        console.error("❌ Email sending error:");
-        console.error(error);
-
-        return res.status(500).json({
-
-            success: false,
-
-            message:
-                "Email could not be sent."
-
-        });
-
-    }
-
-});
-
-// ===============================
+// =====================================
 // HOME PAGE
-// ===============================
+// =====================================
 
 app.get("/", (req, res) => {
 
     res.sendFile(
-        path.join(__dirname, "index.html")
+        path.join(
+            __dirname,
+            "index.html"
+        )
     );
 
 });
 
-// ===============================
+
+// =====================================
 // START SERVER
-// ===============================
+// =====================================
 
-app.listen(PORT, () => {
+app.listen(
+    PORT,
+    () => {
 
-    console.log(
-        `🚀 Server running at http://localhost:${PORT}`
-    );
+        console.log(
+            `🚀 Server running at http://localhost:${PORT}`
+        );
 
-});
+    }
+);
